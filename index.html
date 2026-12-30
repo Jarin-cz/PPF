@@ -95,7 +95,26 @@
 
         /* Plynulé přechody mezi úvodní obrazovkou a přáním */
         .stage-panel {
-            transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 100%;
+            max-width: 540px;
+        }
+        .stage-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.94) translateY(14px);
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            height: fit-content;
+            visibility: hidden;
+        }
+        .stage-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+            position: relative;
+            visibility: visible;
         }
         .stage-hidden {
             opacity: 0;
@@ -186,7 +205,7 @@
     </header>
 
     <!-- Hlavní scéna uprostřed -->
-    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pointer-events-none">
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-2 overflow-hidden pointer-events-none">
 
         <!-- 1. Úvodní obrazovka před rozkliknutím -->
         <section id="intro-stage" class="stage-panel stage-visible flex flex-col items-center text-center max-w-md pointer-events-auto">
@@ -255,11 +274,11 @@
         </article>
 
         <!-- 3. Obrazovka s přípitkem (malá sklenka sektu a ohňostroj) -->
-        <section id="toast-stage" class="stage-panel stage-hidden flex flex-col items-center text-center pointer-events-auto">
-            <div class="relative float-slow mb-4" onclick="takeSip()" title="Klikni na sklenku a napij se!">
+        <section id="toast-stage" class="stage-panel stage-hidden flex flex-col items-center justify-center text-center pointer-events-auto mx-auto">
+            <div class="relative float-slow mb-3 sm:mb-4" onclick="takeSip()" title="Klikni na sklenku a napij se!">
                 <!-- Jemná zlatá záře za sklenkou -->
                 <div class="pointer-events-none absolute inset-0 rounded-full bg-amber-300/20 blur-2xl scale-150"></div>
-                <svg id="champagne-svg" class="champagne-glass-svg relative w-28 h-40 sm:w-32 sm:h-44 drop-shadow-[0_10px_25px_rgba(246,211,101,0.35)]" viewBox="0 0 100 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg id="champagne-svg" class="champagne-glass-svg relative w-24 h-36 sm:w-32 sm:h-44 drop-shadow-[0_10px_25px_rgba(246,211,101,0.35)]" viewBox="0 0 100 160" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="champagneGrad" x1="50" y1="35" x2="50" y2="98" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="#fff4c2" stop-opacity="0.95"/>
@@ -710,4 +729,4 @@
         };
     </script>
 </body>
-</html> 
+</html>
